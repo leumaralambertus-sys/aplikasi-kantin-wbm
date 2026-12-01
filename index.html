@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aplikasi Kantin PT WBM</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#243650">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+body{margin:0;background:#F4F7FC;color:#243650;font-family:system-ui,Arial,sans-serif}
+header{background:#243650;color:#fff;padding:22px 18px;text-align:center}
+header h1{margin:0;font-size:20px}header p{margin:4px 0 0;opacity:.85;font-size:14px}
+main{max-width:520px;margin:0 auto;padding:16px}
+.c{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #E8EDF5;border-radius:16px;padding:14px;margin-bottom:12px;text-decoration:none;color:inherit;box-shadow:0 2px 6px rgba(36,54,80,.08)}
+.c img{width:64px;height:64px;border-radius:16px}
+.c b{display:block;font-size:17px}.c small{color:#5b6b82;font-size:13px}
+.tip{font-size:13px;color:#5b6b82;text-align:center;margin-top:18px;line-height:1.5}
+</style></head><body>
+<header><h1>Aplikasi Kantin PT WBM</h1><p>Pilih aplikasi</p></header>
+<main><a class="c" href="#" data-k="laporan" data-n="laporan"><img src="laporan-192.png" alt=""><span><b>Laporan Kantin</b><small>Checklist & laporan harian staf</small></span></a><a class="c" href="#" data-k="feedback" data-n="feedback"><img src="feedback-192.png" alt=""><span><b>Feedback Kantin</b><small>Menu hari ini & masukan</small></span></a><a class="c" href="#" data-k="kpi" data-n="kpi"><img src="kpi-192.png" alt=""><span><b>KPI Operasional</b><small>Menu sample & standar porsi</small></span></a>
+<p class="tip">Pasang di HP: ketuk menu titik tiga di Chrome, lalu "Tambahkan ke layar utama".<br>Ingin ikon sendiri? Buka salah satu aplikasi, lalu pasang dari halaman itu.</p>
+</main>
+<script src="config.js"></script>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+document.querySelectorAll('.c').forEach(function(a){var k=a.getAttribute('data-k');
+ a.href=k+".html";});
+</script></body></html>

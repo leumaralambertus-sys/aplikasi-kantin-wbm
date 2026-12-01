@@ -1,0 +1,31 @@
+{
+ "name": "KPI Operasional - PT WBM",
+ "short_name": "KPI Ops",
+ "start_url": "./kpi.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#7C2D12",
+ "theme_color": "#7C2D12",
+ "lang": "id",
+ "icons": [
+  {
+   "src": "kpi-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "kpi-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "kpi-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
