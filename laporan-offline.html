@@ -999,17 +999,31 @@ function renderHome() {
 var r = session && session.reminder;
 var own = (r && r.own) || [], pan = (r && r.pantau) || [], lib = (r && r.libur) || [];
 var box = $('#remind');
-if (!own.length && !pan.length) {
+var punyaIngat = own.length || pan.length;
+if (!punyaIngat && !PWA) {
 box.hidden = true;
 box.innerHTML = '';
 } else {
-var h = '<b>&#9888; Pengingat hari ini</b>';
+var h = '';
+if (punyaIngat) {
+h += '<b>&#9888; Pengingat hari ini</b>';
 if (own.length) h += '<ul>' + own.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
 if (pan.length) {
 h += '<div class="rm2"><b>Staf yang belum mengirim:</b><ul>' +
 pan.map(function (p) { return '<li><b>' + esc(p.nama) + '</b>: ' + p.items.map(esc).join('; ') + '</li>'; }).join('') + '</ul></div>';
 }
 if (lib.length) h += '<div class="rm3">Libur hari ini: ' + lib.map(esc).join(', ') + '</div>';
+}
+if (PWA) {
+// Info mode offline: hanya tampil di versi GitHub (yang memang bisa dipakai tanpa sinyal).
+h += '<div class="' + (punyaIngat ? 'rm2' : '') + '"><b>&#128246; BISA DIKIRIM TANPA SINYAL INTERNET</b>' +
+'<ul><li>Tugas Checklist, Piket, dan Log Suhu tetap bisa <b>diisi dan ditekan Kirim</b> walau tidak ada internet.</li>' +
+'<li>Laporan disimpan di HP, lalu <b>terkirim otomatis</b> begitu sinyal kembali. Di atas layar akan tampil tulisan <i>"laporan menunggu kirim"</i> sampai terkirim.</li></ul>' +
+'<b>SYARAT:</b><ul><li><b>Masuk (login) satu kali saat HP tersambung internet.</b> Setelah itu aplikasi bisa dipakai tanpa sinyal.</li>' +
+'<li>Buka aplikasi dari <b>ikon di layar utama HP</b>.</li>' +
+'<li>Jangan hapus data atau riwayat Chrome, dan jangan hapus aplikasi, sebelum laporan terkirim.</li>' +
+'<li>Bila diminta masuk lagi (sekitar 30 hari sekali), lakukan saat ada internet.</li></ul></div>';
+}
 box.innerHTML = h;
 box.hidden = false;
 }
