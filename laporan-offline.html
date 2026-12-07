@@ -1048,7 +1048,7 @@ aturanTampil();
 }
 }
 var hi = r && r.hariIni, t = '';
-if (hi && hi.kode) t = hi.kode === 'OFF' ? 'Jadwal hari ini: libur (OFF).' : (hi.label ? 'Jadwal hari ini: ' + hi.label + '.' : '');
+if (hi && hi.kode) t = hi.kode === 'OFF' ? (hi.cuti ? 'Jadwal hari ini: CUTI.' : 'Jadwal hari ini: libur (OFF).') : (hi.label ? 'Jadwal hari ini: ' + hi.label + '.' : '');
 $('#jd').textContent = t;
 $('#jd').hidden = !t;
 applyDone();
