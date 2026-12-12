@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B2057">
+<title>Papan Tim Kantin WBM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#23231A;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px}
+header{background:#0B2057;color:#fff;border-bottom:3px solid #FE5F00;padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.logo{flex:none}
+header .t{flex:1;min-width:150px}
+header h1{font-size:19px;margin:0}
+header small{display:block;font-weight:400;font-size:13px}
+.btn{background:#FE5F00;color:#fff;border:0;border-radius:10px;padding:11px 16px;font-size:16px;font-weight:700;text-decoration:none;box-shadow:0 3px 0 #17170F;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-family:inherit}
+.btn.blk2{background:#000;color:#FFD60A}
+.btn[disabled]{opacity:.55}
+#st{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:6px 12px;background:#DFFF11;color:#000}
+#st.err{background:#FE5F00;color:#23231A}
+#wrap{display:flex;gap:14px;padding:14px;max-width:1280px;margin:0 auto;align-items:flex-start}
+nav{width:230px;flex:none;background:#0B2057;border:1px solid #2A4A99;border-radius:14px;padding:10px}
+nav button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;background:transparent;color:#fff;border:0;border-radius:10px;padding:10px 12px;margin:0 0 4px;font-size:15px;font-weight:500;text-align:left;min-height:48px;cursor:pointer;font-family:inherit}
+nav button.on{background:#06143A;box-shadow:inset 4px 0 0 #FE5F00}
+nav h3{font-size:12px;letter-spacing:.06em;margin:10px 12px 2px;font-weight:600}
+.dot{flex:none;width:11px;height:11px;border-radius:50%;background:#CFC6A8}
+.nm{flex:1;min-width:0}
+.cnt{background:#000;color:#FFD60A;border-radius:99px;padding:2px 10px;font-weight:700;font-size:14px}
+main{flex:1;min-width:0;background:#322F20;border-radius:14px;padding:14px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.stat{flex:1 1 120px;background:#0B2057;border:1px solid #2A4A99;border-radius:12px;padding:10px;box-shadow:0 3px 0 #17170F}
+.stat div{font-size:13px;font-weight:600;padding:0 4px 8px}
+.stat span{display:block;background:#000;color:#FE5F00;border-radius:8px;padding:6px 12px;font-size:28px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:#000;border:1px solid #6A5837;border-radius:14px;padding:12px 14px;min-height:100px;box-shadow:0 3px 0 #17170F;cursor:pointer;text-align:left;color:#fff;font:inherit}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card b{font-size:16px}
+.card .sh{font-size:13px;font-weight:500;margin-top:2px}
+.bar{background:#3A372A;height:10px;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#FE5F00}
+.pill{display:inline-block;background:#0B2057;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700;color:#FFD60A;margin-top:8px}
+.chip{flex:none;font-size:13px;font-weight:700;border-radius:99px;padding:4px 10px}
+.chip.s{background:#000;color:#fff}
+.chip.b{background:#FE5F00;color:#23231A}
+.chip.m{background:#6A5837;color:#fff}
+.tag{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:#6A5837;color:#fff;margin-left:6px;white-space:nowrap}
+h2{font-size:20px;margin:0 0 10px}
+.note{font-size:14px;margin:0 0 12px}
+.attn{background:#0B2057;border:1px solid #2A4A99;border-radius:14px;padding:14px;margin-top:14px;box-shadow:0 3px 0 #17170F;color:#FFD60A}
+.attn h3{margin:0 0 4px;font-size:17px}
+.attn p{margin:0 0 8px;font-size:14px;font-weight:500}
+.attn .it{border-left:4px solid #FE5F00;background:#06143A;padding:8px 12px;font-size:14px;margin-bottom:8px}
+.attn .it .al{color:#fff;margin-top:2px}
+.row{background:#988F2A;border-radius:10px;padding:11px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
+.row .tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.row .sub{font-size:13px;margin-top:2px}
+.row .al{font-size:14px;margin-top:4px;background:#23231A;border-left:4px solid #FE5F00;padding:6px 10px;border-radius:0}
+.bb{background:#000;color:#FFD60A;border:0;border-radius:8px;padding:8px 12px;font-size:14px;font-weight:700;min-height:40px;cursor:pointer;font-family:inherit}
+.rs{width:100%;margin-top:8px;padding:10px;border-radius:8px;border:2px solid #FE5F00;font-size:16px;font-family:inherit}
+.bar2{position:sticky;bottom:0;background:#0B2057;border:1px solid #2A4A99;border-radius:12px;padding:10px;margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+#md .bx{background:#0B2057;border:1px solid #2A4A99;border-radius:14px;padding:18px;max-width:360px;width:100%;color:#fff}
+#md input{width:100%;font-size:24px;letter-spacing:.4em;text-align:center;padding:10px;border-radius:8px;border:2px solid #FE5F00;margin:10px 0;font-family:inherit}
+#md .er{color:#FFD60A;font-size:14px;font-weight:700;min-height:20px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000;color:#FFD60A;padding:12px 18px;border-radius:12px;font-weight:700;display:none;z-index:30;max-width:90%;text-align:center}
+@media(max-width:700px){#wrap{display:block;padding:10px}nav{width:auto;display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}nav h3{display:none}nav button{width:auto;white-space:nowrap;flex:none;min-width:132px}.stat span{font-size:22px}}
+</style></head><body>
+<header>
+<svg class="logo" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#FFFFFF"/><path d="M18 5c1 5 7 8 7 15a7 7 0 0 1-14 0c0-3 1.5-5 3-6.5.3 2 1.2 3 2.2 3.5C16 13 16.5 8.5 18 5z" fill="#FE5F00"/><path d="M18 17c.6 2.6 3.5 3.8 3.5 6.8a3.5 3.5 0 0 1-7 0c0-1.6.8-2.6 1.6-3.5.3 1 .7 1.5 1.2 1.7-.2-2 .2-3.6.7-5z" fill="#E6C84A"/></svg>
+<div class="t"><h1>Papan Tim Kantin WBM</h1><small id="tg">memuat…</small></div>
+<span id="st">Memuat…</span>
+<button class="btn blk2" id="ref">Muat ulang</button>
+<a class="btn" id="isi" href="laporan-offline.html">Isi laporan</a>
+</header>
+<div id="wrap"><nav id="nav"></nav><main id="main"></main></div>
+<div id="md"><div class="bx"><b id="mdt">Konfirmasi PIN</b><div style="font-size:14px;margin-top:4px" id="mds"></div>
+<input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="PIN">
+<div class="er" id="mer"></div>
+<div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn blk2" id="mbatal">Batal</button><button class="btn" id="mok">Kirim</button></div></div></div>
+<div id="toast"></div>
+<script src="config.js"></script>
+<script>
+(function(){
+var API=''; try{API=String(window.APPS.laporan.url).split('?')[0];}catch(e){}
+var KEY='papan_cache_v1', data=null, sel='ALL', draft={}, kid='', busy=false;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function tglIndo(t){var p=String(t||'').split('-');if(p.length<3)return '';var b=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];return Number(p[2])+' '+b[Number(p[1])-1]+' '+p[0]}
+function jamIndo(iso){var m=String(iso||'').match(/T(\d\d:\d\d)/);return m?m[1].replace(':','.'):''}
+function jamTitik(j){return String(j||'').replace(':','.')}
+function kerja(x){return x.status==='kerja'}
+function menunggu(x){return x.jumlah-x.selesai-(x.belum||0)}
+function dotWarna(x){if(!kerja(x))return '#CFC6A8';if(x.belum)return '#FE5F00';if(x.jumlah&&x.selesai===x.jumlah)return '#DFFF11';return '#FFFFFF'}
+function nDraft(){var n=0;for(var k in draft)if(draft[k].on)n++;return n}
+function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},3500)}
+function pesan(t,err){var e=$('st');e.textContent=t;e.className=err?'err':''}
+function sibuk(){return nDraft()>0||$('md').style.display==='flex'||busy}
+
+function render(){
+ if(!data)return;
+ $('tg').textContent=tglIndo(data.tanggal)+' · diperbarui '+jamIndo(data.diperbarui);
+ var st=data.staf||[], T={s:0,b:0,m:0};
+ st.forEach(function(x){if(kerja(x)){T.s+=x.selesai;T.b+=(x.belum||0);T.m+=menunggu(x)}});
+ var nav='<button data-s="ALL" class="'+(sel==='ALL'?'on':'')+'"><span class="nm" style="font-weight:600">Papan tim</span></button>';
+ ['Service','Kitchen'].forEach(function(b){
+  nav+='<h3>'+b.toUpperCase()+'</h3>';
+  st.filter(function(x){return x.bagian===b}).forEach(function(x){
+   nav+='<button data-s="'+esc(x.nama)+'" class="'+(sel===x.nama?'on':'')+'"><span class="dot" style="background:'+dotWarna(x)+'"></span><span class="nm">'+esc(x.nama)+'</span><span class="cnt">'+(kerja(x)?(x.selesai+(x.belum||0))+'/'+x.jumlah:esc(x.shift))+'</span></button>';
+  });
+ });
+ $('nav').innerHTML=nav;
+ var h='';
+ if(sel==='ALL'){
+  h+='<h2>Papan tim hari ini</h2><p class="note">Semua staf, admin, dan viewer bisa melihat papan ini tanpa PIN. Ketuk kartu untuk membuka daftar tugas.</p>';
+  h+='<div class="stats"><div class="stat"><div>Sudah</div><span>'+T.s+'</span></div><div class="stat"><div>Belum (ada alasan)</div><span>'+T.b+'</span></div><div class="stat"><div>Menunggu dijawab</div><span>'+T.m+'</span></div></div><div class="grid">';
+  st.forEach(function(x){
+   var dj=x.selesai+(x.belum||0), pct=x.jumlah?Math.round(100*dj/x.jumlah):0;
+   h+='<button class="card" data-s="'+esc(x.nama)+'"><span class="top"><b>'+esc(x.nama)+'</b>'+(kerja(x)?'<span class="chip '+(menunggu(x)?'m':'s')+'">'+(menunggu(x)?menunggu(x)+' menunggu':'Lengkap')+'</span>':'')+'</span><div class="sh">'+esc(x.bagian)+(x.shift?' · '+esc(x.shift):'')+'</div>';
+   if(!kerja(x))h+='<div class="sh" style="margin-top:10px">'+(x.status==='cuti'?'Sedang cuti':'Hari ini OFF')+'</div>';
+   else h+='<div class="bar"><i style="width:'+pct+'%"></i></div><span class="pill">'+dj+'/'+x.jumlah+'</span> <span style="font-size:13px;font-weight:500;margin-left:6px">tugas dijawab</span>';
+   h+='</button>';
+  });
+  h+='</div>';
+  var a='';
+  st.forEach(function(x){(x.tugas||[]).forEach(function(t){if(t.belum)a+='<div class="it"><b>'+esc(x.nama)+'</b>: '+esc(t.t)+'<div class="al">Alasan: '+esc(t.alasan)+'</div></div>'})});
+  if(a)h+='<div class="attn"><h3>Perlu diperhatikan</h3><p>Tugas yang dijawab Belum, lengkap dengan alasannya.</p>'+a+'</div>';
+ } else {
+  var x=st.filter(function(y){return y.nama===sel})[0];
+  if(!x){sel='ALL';return render()}
+  h+='<h2>'+esc(x.nama)+'<span class="tag">'+esc(x.bagian)+(x.shift?' · '+esc(x.shift):'')+'</span></h2>';
+  if(!kerja(x))h+='<div class="row">'+(x.status==='cuti'?'Sedang cuti':'Hari ini OFF')+'</div>';
+  else if(!x.tugas.length)h+='<div class="row">Belum ada daftar tugas untuk shift ini.</div>';
+  else h+='<p class="note">Tugas "Sudah" diisi lewat tombol <b>Isi laporan</b>. Di sini Anda hanya menandai tugas yang <b>Belum</b> dikerjakan, wajib dengan alasan dan PIN Anda sendiri.</p>';
+  var adaHariIni=(data.tanggal===data.hariIni);
+  x.tugas.forEach(function(t,i){
+   var d=draft[x.nama+'|'+t.t]||{};
+   h+='<div class="row"><span class="chip '+(t.sudah?'s':t.belum?'b':'m')+'">'+(t.sudah?'Sudah':t.belum?'Belum':'Menunggu')+'</span><div class="tx">'+esc(t.t);
+   if(t.sudah)h+='<div class="sub">oleh '+esc(t.oleh)+' pukul '+esc(jamTitik(t.jam))+'</div>';
+   if(t.belum)h+='<div class="al">Alasan: '+esc(t.alasan)+(t.jamBelum?' <span class="sub">('+esc(jamTitik(t.jamBelum))+')</span>':'')+'</div>';
+   if(!t.sudah&&adaHariIni){
+    if(d.on)h+='<input class="rs" data-r="'+i+'" maxlength="200" placeholder="Tulis alasan (wajib)" value="'+esc(d.alasan||'')+'">';
+    h+='<div style="margin-top:8px"><button class="bb" data-b="'+i+'">'+(d.on?'Batal':(t.belum?'Ubah alasan':'Tandai Belum'))+'</button></div>';
+   }
+   h+='</div></div>';
+  });
+  if(nDraft()){h+='<div class="bar2"><span style="font-weight:700">'+nDraft()+' tugas ditandai Belum</span><button class="btn" id="kirim">Kirim dengan PIN</button></div>'}
+ }
+ $('main').innerHTML=h;
+}
+
+function load(force){
+ if(!force&&sibuk())return;
+ if(!API){pesan('Alamat belum diisi',true);return}
+ var ctl=('AbortController' in window)?new AbortController():null, to=setTimeout(function(){if(ctl)ctl.abort()},25000);
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'getPapan',args:{}}),signal:ctl?ctl.signal:undefined})
+ .then(function(r){return r.json()}).then(function(j){
+  clearTimeout(to);
+  if(!j||!j.ok||!j.data||!j.data.staf)throw new Error((j&&j.error)||'Data tidak sah');
+  data=j.data;data.hariIni=data.tanggal;try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+  pesan('Tersambung');render();
+ }).catch(function(e){
+  clearTimeout(to);
+  if(!data){try{data=JSON.parse(localStorage.getItem(KEY)||'null');if(data)data.hariIni='';}catch(x){}}
+  if(data){pesan('Tanpa sinyal · data '+jamIndo(data.diperbarui),true);render()}
+  else pesan('Gagal memuat',true);
+ });
+}
+
+function bukaPin(){
+ var n=sel;$('mds').textContent='Atas nama '+n+'. PIN dicek ulang setiap kirim dan tidak disimpan.';
+ $('pin').value='';$('mer').textContent='';$('md').style.display='flex';setTimeout(function(){$('pin').focus()},50);
+}
+function kirimBelum(){
+ var pin=$('pin').value.replace(/\D/g,'');
+ if(pin.length<4){$('mer').textContent='Isi PIN 4 sampai 6 angka.';return}
+ var items=[],st=data.staf.filter(function(x){return x.nama===sel})[0];
+ st.tugas.forEach(function(t){var d=draft[sel+'|'+t.t];if(d&&d.on)items.push({t:t.t,alasan:(d.alasan||'').trim()})});
+ for(var i=0;i<items.length;i++)if(items[i].alasan.length<3){$('mer').textContent='Alasan wajib diisi (minimal 3 huruf) untuk: '+items[i].t.slice(0,40);return}
+ if(!kid)kid='k'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+ busy=true;$('mok').disabled=true;$('mer').textContent='Mengirim…';
+ var ctl=('AbortController' in window)?new AbortController():null, to=setTimeout(function(){if(ctl)ctl.abort()},25000);
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'simpanBelum',kid:kid,args:{nama:sel,pin:pin,items:items}}),signal:ctl?ctl.signal:undefined})
+ .then(function(r){return r.json()}).then(function(j){
+  clearTimeout(to);busy=false;$('mok').disabled=false;$('pin').value='';
+  if(j&&j.ok){
+   $('md').style.display='none';var n=nDraft();draft={};kid='';
+   toast('Terkirim pukul '+jamTitik(j.data&&j.data.jam)+' atas nama '+sel);load(true);
+  }else{$('mer').textContent=(j&&j.error)||'Ditolak server.';if(j&&j.error&&/Nama atau PIN salah|Terlalu banyak/.test(j.error)){/* kid tetap boleh dipakai: belum ada yang tersimpan */}}
+ }).catch(function(){
+  clearTimeout(to);busy=false;$('mok').disabled=false;
+  $('mer').textContent='Tidak ada sinyal. Alasan belum terkirim. Coba lagi bila sinyal sudah ada.';
+ });
+}
+
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-s]');if(b&&!busy){sel=b.getAttribute('data-s');render();window.scrollTo(0,0);return}
+ var bb=e.target.closest('[data-b]');
+ if(bb){var st=data.staf.filter(function(x){return x.nama===sel})[0],t=st.tugas[Number(bb.getAttribute('data-b'))],k=sel+'|'+t.t;
+  if(draft[k]&&draft[k].on)delete draft[k];else draft[k]={on:true,alasan:t.belum?t.alasan:''};
+  kid='';render();return}
+ if(e.target.id==='kirim'){var st2=data.staf.filter(function(x){return x.nama===sel})[0];
+  for(var i=0;i<st2.tugas.length;i++){var d=draft[sel+'|'+st2.tugas[i].t];if(d&&d.on&&(d.alasan||'').trim().length<3){toast('Isi alasan dulu (minimal 3 huruf).');return}}
+  bukaPin()}
+});
+document.addEventListener('input',function(e){
+ var r=e.target.getAttribute&&e.target.getAttribute('data-r');
+ if(r!==null&&r!==undefined&&e.target.classList.contains('rs')){
+  var st=data.staf.filter(function(x){return x.nama===sel})[0],t=st.tugas[Number(r)];
+  if(draft[sel+'|'+t.t])draft[sel+'|'+t.t].alasan=e.target.value;kid='';
+ }
+});
+$('mok').onclick=kirimBelum;
+$('pin').addEventListener('keydown',function(e){if(e.key==='Enter')kirimBelum()});
+$('mbatal').onclick=function(){if(!busy)$('md').style.display='none'};
+$('ref').onclick=function(){load(true)};
+document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
+setInterval(function(){if(!document.hidden)load()},60000);
+load(true);
+})();
+</script></body></html>
